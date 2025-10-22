@@ -1,0 +1,658 @@
+/* Переменные для легкой настройки */
+:root {
+    --brand-color: #ffc800; /* Яркий желтый/золотой - акцентный цвет */
+    --brand-dark: #cc9900;
+    --primary-text: #2c3e50; /* Темно-синий/серый для заголовков */
+    --secondary-text: #666;
+    --bg-light: #f9f9f9; /* Светлый фон для секций */
+    --bg-dark: #2c3e50;
+    --font-head: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+    --shadow-base: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 1. БАЗОВЫЕ СТИЛИ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--primary-text);
+    background-color: white;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 90px 0;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-head);
+    color: var(--primary-text);
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+h1 { font-size: 3rem; line-height: 1.2; }
+h2 { font-size: 2.2rem; text-align: center; }
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--brand-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--brand-color);
+    transition: color 0.3s;
+}
+
+/* 2. СТИЛИ КНОПОК И CTA */
+.cta-button {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: var(--brand-color);
+    color: var(--primary-text);
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: var(--shadow-base);
+}
+
+.cta-button:hover {
+    background-color: var(--brand-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.whatsapp-btn {
+    background-color: #25d366; /* WhatsApp Green */
+    color: white;
+    padding: 10px 18px;
+    margin-left: 15px;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+}
+.whatsapp-btn:hover {
+    background-color: #128c7e;
+    color: white;
+    transform: translateY(-2px);
+}
+.whatsapp-btn i {
+    margin-right: 5px;
+}
+
+.secondary-btn {
+    background-color: var(--bg-dark);
+    color: white;
+    font-size: 0.95rem;
+}
+.secondary-btn:hover {
+    background-color: #4a6c8e;
+}
+
+
+/* 3. HEADER */
+header {
+    background-color: white;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-text);
+}
+.logo strong {
+    color: var(--brand-color);
+}
+
+.desktop-menu a {
+    color: var(--secondary-text);
+    margin-left: 25px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+.desktop-menu a:hover {
+    color: var(--brand-color);
+}
+
+.phone-link {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-text);
+}
+.phone-link:hover {
+    color: var(--brand-color);
+}
+
+.burger-menu {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary-text);
+}
+
+.mobile-menu {
+    display: none;
+    position: absolute;
+    width: 100%;
+    background-color: var(--bg-dark);
+    z-index: 999;
+    text-align: center;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+.mobile-menu.active {
+    display: block;
+}
+.mobile-menu a {
+    display: block;
+    color: white;
+    padding: 15px 0;
+    border-bottom: 1px solid #4a6c8e;
+    font-weight: 500;
+}
+.mobile-menu a:last-child {
+    border-bottom: none;
+}
+.mobile-phone-link {
+    color: var(--brand-color) !important;
+    font-size: 1.1rem;
+}
+
+
+/* 4. HERO SECTION */
+.section-hero {
+    background-color: var(--bg-dark);
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('hero-bg.jpg'); /* Добавьте hero-bg.jpg */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 120px 0;
+    display: flex;
+    align-items: center;
+}
+
+.section-hero .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 2;
+    text-align: left;
+}
+.hero-text h1 {
+    color: white;
+    font-size: 3.5rem;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+.hero-text p {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: #ccc;
+    margin-top: 15px;
+}
+.hero-text p strong {
+    color: var(--brand-color);
+    font-weight: 700;
+}
+
+.request-form {
+    flex: 1;
+    background-color: white;
+    color: var(--primary-text);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-hover);
+    text-align: center;
+}
+
+.request-form h3 {
+    color: var(--brand-color);
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.request-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.request-form .cta-button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.request-form small {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+}
+
+
+/* 5. SERVICES SECTION */
+.section-services {
+    background-color: var(--bg-light);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.service-card {
+    background-color: white;
+    padding: 35px 25px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-base);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+    border-bottom: 4px solid transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-bottom-color: var(--brand-color);
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    color: var(--brand-color);
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: var(--secondary-text);
+    font-size: 0.95rem;
+}
+
+/* Выделение карточки Ремонт после воды */
+.featured-card {
+    background-color: var(--bg-dark);
+    color: white;
+    border-color: var(--brand-color);
+}
+.featured-card:hover {
+    transform: scale(1.02);
+}
+.featured-card .service-icon {
+    color: white;
+}
+.featured-card h3 {
+    color: var(--brand-color);
+}
+.featured-card p {
+    color: #aebfd0;
+}
+.featured-card .cta-button {
+    margin-top: 15px;
+}
+
+.brands-list {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #ddd;
+    text-align: center;
+}
+.brands-list h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+.brands-list p {
+    color: var(--secondary-text);
+}
+
+/* 6. WHY US SECTION */
+.section-why-us {
+    background-color: white;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.feature-item {
+    text-align: center;
+}
+
+.feature-icon-circle {
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    background-color: var(--brand-color);
+    color: var(--primary-text);
+    border-radius: 50%;
+    font-size: 1.8rem;
+    margin: 0 auto 15px;
+    transition: background-color 0.3s;
+}
+.feature-item:hover .feature-icon-circle {
+    background-color: var(--brand-dark);
+}
+
+.feature-item h4 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+.feature-item p {
+    color: var(--secondary-text);
+}
+
+
+/* 7. PROCESS SECTION */
+.section-process {
+    background-color: var(--bg-dark);
+    color: white;
+}
+.section-process h2 {
+    color: white;
+}
+.section-process .section-title::after {
+    background-color: white;
+}
+
+.process-steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    background-color: var(--brand-color);
+    color: var(--primary-text);
+    border-radius: 50%;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0 auto 15px;
+}
+
+.step h4 {
+    font-size: 1.2rem;
+    color: white;
+    margin-bottom: 5px;
+}
+.step p {
+    color: #ccc;
+    font-size: 0.95rem;
+}
+
+/* Соединительные линии */
+.step:not(:last-child)::after {
+    content: "\f054"; /* Font Awesome Chevron Right */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 30px;
+    right: -15px;
+    transform: translateX(50%);
+    font-size: 1.2rem;
+    color: var(--brand-color);
+}
+
+
+/* 8. FOOTER */
+footer {
+    background-color: var(--bg-dark);
+    padding: 50px 0 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    border-bottom: 1px solid #4a6c8e;
+    padding-bottom: 30px;
+}
+
+.footer-block h4 {
+    color: var(--brand-color);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.footer-block p {
+    color: #ccc;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+.footer-block p i {
+    margin-right: 10px;
+    color: var(--brand-color);
+    width: 15px;
+}
+.footer-block a {
+    color: #ccc;
+}
+.footer-block a:hover {
+    color: var(--brand-color);
+}
+
+.social-icons a {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    color: white;
+    transition: color 0.3s;
+}
+.social-icons a:hover {
+    color: var(--brand-color);
+}
+.small-text {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.copyright-bar {
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.8rem;
+    color: #999;
+}
+.copyright-bar i {
+    color: #e74c3c;
+    margin: 0 5px;
+}
+
+
+/* 9. MEDIA QUERIES (Адаптивность) */
+@media (max-width: 992px) {
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+    .section-hero .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text {
+        margin-bottom: 40px;
+    }
+    .request-form {
+        max-width: 450px;
+        width: 100%;
+    }
+    .desktop-menu, .contact-group {
+        display: none;
+    }
+    .burger-menu {
+        display: block;
+    }
+    .process-steps {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .step {
+        width: 45%;
+        margin-bottom: 40px;
+    }
+    .step:nth-child(2)::after {
+        content: "\f0d7"; /* Стрелка вниз */
+    }
+    .step:not(:last-child)::after {
+        top: 80px;
+        right: 50%;
+        transform: translateX(50%) rotate(90deg);
+    }
+    .step:nth-child(2n)::after {
+        display: none; /* Скрываем стрелку после каждой второй карточки */
+    }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.8rem; }
+    section { padding: 60px 0; }
+
+    .step {
+        width: 100%;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #4a6c8e;
+        padding-bottom: 30px;
+    }
+    .step:not(:last-child)::after {
+        display: none;
+    }
+    .step:last-child {
+        border-bottom: none;
+    }
+}
+/* -----------------------------------
+   10. СТИЛИ ДЛЯ ЛОГОТИПОВ БРЕНДОВ
+-------------------------------------- */
+
+.brands-list {
+    margin-top: 80px; /* Увеличим отступ от карточек */
+    padding-top: 50px;
+    border-top: none; /* Уберем верхнюю линию */
+    text-align: center;
+    background-color: white; 
+}
+
+.brands-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary-text);
+    margin-bottom: 30px;
+}
+
+.brands-logo-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px; /* Отступы между логотипами */
+    padding: 20px 0;
+}
+
+.brand-logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 25px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.brand-logo-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    border-color: var(--brand-color);
+}
+
+.brand-logo-item i,
+.brand-logo-item img {
+    font-size: 3rem; /* Размер иконки Font Awesome */
+    color: var(--secondary-text); /* Нейтральный цвет */
+    height: 40px;
+    width: 40px;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.brand-logo-item:hover i {
+    color: var(--brand-color); /* Акцент при наведении */
+}
+
+.brand-logo-item span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--primary-text);
+}
+
+.brands-note {
+    margin-top: 40px;
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+}
+
+
+/* Адаптивность для брендов */
+@media (max-width: 600px) {
+    .brands-logo-grid {
+        gap: 20px;
+    }
+    .brand-logo-item {
+        min-width: 120px;
+        padding: 10px 15px;
+    }
+}
